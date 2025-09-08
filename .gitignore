@@ -1,0 +1,20 @@
+# Node modules
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+
+# WhatsApp auth sessions
+.wwebjs_auth/
+
+# Puppeteer cache
+puppeteer_data/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
