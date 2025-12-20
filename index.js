@@ -38,6 +38,12 @@ client.on("message", async(msg) => {
     if (!fs.existsSync(downloadDir)) {
     fs.mkdirSync(downloadDir);
     }
+    let data = {
+            from: msg.from,
+            
+            timestamp: msg.timestamp,
+            isGroup: msg.from.endsWith("@g.us"),
+        };
     // If it has media (image/video/audio/document)
     if (msg.hasMedia) {
         const media = await msg.downloadMedia();
@@ -46,18 +52,15 @@ client.on("message", async(msg) => {
         const filename = `${msg.id.id}.${media.mimetype.split("/")[1]}`;
         fs.writeFileSync("downloads/"+filename, media.data, "base64");
         
-        const data = {
-            from: msg.from,
+        data = {
             body: "[MEDIA]",
-            mimetype: media.mimetype,
             filename: filename,
-            timestamp: msg.timestamp,
-            isGroup: msg.from.endsWith("@g.us"),
+            mimetype: media.mimetype,
             hasMedia: true,
             base64: media.data 
         };
         
-        console.log(`📩 Message from ${JSON.stringify(msg, null, 2)}`);
+        console.log(`📩 Message from media  ${JSON.stringify(msg, null, 2)}`);
         try {
             await axios.post("http://127.0.0.1:5000/webhook/messages", data);
             console.log("✅ Message sent to Flask server\n");
@@ -68,6 +71,8 @@ client.on("message", async(msg) => {
     }
     else{
         console.log(`📩 Message from ${JSON.stringify(msg, null, 2)}`);
+        // console.log(`📩 Message from non-media ${JSON.stringify(data, null, 2)}`);
+
 
         // send to Flask
         try {
