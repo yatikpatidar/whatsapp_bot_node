@@ -11,6 +11,10 @@ yarn-error.log*
 
 # WhatsApp auth sessions
 .wwebjs_auth/
+.wwebjs_cache/
+wwebjs_cache.json/
+downloads/
+download_Backup
 
 # Puppeteer cache
 puppeteer_data/
